@@ -20,14 +20,28 @@ This class is used to make HTTP requests to the Virtualizor API. It provides met
 ##### `CreateVPS(params)`
 
 - **Description**: Creates a new virtual server.
-- **Parameters**:
-  - `params` (Object): Parameters for creating a new virtual server.
-    - `virtualizationType` (String): Type of virtualization (e.g., 'kvm').
-    - `nodeSelection` (String): Node selection for the virtual server.
-    - `userEmail` (String): Email of the user.
-    - `userPassword` (String): Password for the user.
-    - ... (Other parameters as needed for server configuration)
-- **Returns**: A Promise that resolves with the API response.
+Certainly! Here's the documentation for the parameters returned by the `CreateVPS` method:
+
+#### Parameters:
+
+- `virtualizationType` (String): Type of virtualization for the new virtual server (e.g., 'kvm').
+- `nodeSelection` (String): Node selection for placing the new virtual server.
+- `userEmail` (String): Email of the user associated with the new virtual server.
+- `userPassword` (String): Password for the user associated with the new virtual server.
+- `serverHostname` (String): Hostname for the new virtual server.
+- `rootPassword` (String): Root password for the new virtual server.
+- `osId` (String): ID of the operating system for the new virtual server.
+- `ipAddress` (String): IP address for the new virtual server.
+- `storageSpace` (String): Storage space allocated for the new virtual server.
+- `serverRam` (String): RAM allocated for the new virtual server.
+- `bandwidthLimit` (String): Bandwidth limit for the new virtual server.
+- `cpuCores` (String): Number of CPU cores allocated for the new virtual server.
+
+#### Returns:
+
+- A Promise that resolves with an object containing the following properties:
+  - `message` (String): Message indicating the success of the operation.
+  - `data` (Object): Additional data returned by the Virtualizor API.
 
 ##### `GetVPS(id)`
 

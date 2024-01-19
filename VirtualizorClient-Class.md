@@ -1,157 +1,133 @@
-### 1. `VirtualizorClient` Class
+### `VirtualizorClient` Class
 
-#### 1.1. `constructor(options: Object)`
+This class is used to make HTTP requests to the Virtualizor API. It provides methods for various actions supported by the API.
 
-##### Description
-Initialize a new instance of the VirtualizorClient.
+#### Constructor
 
-##### Parameters
-- `options` (Object): Configuration options for the VirtualizorClient.
-  - `endpoint` (String): The base URL of the Virtualizor API.
-  - `apiKey` (String): API key for authentication.
-  - `apiSecret` (String): API secret for authentication.
-  - `isRawResponse` (Boolean): Flag to determine if raw API responses should be returned.
+##### `constructor(options)`
 
-#### 1.2. `buildQueryString(params: Object): String`
+- **Description**: Initializes a new instance of the `VirtualizorClient` class.
+- **Parameters**:
+  - `options` (Object): Configuration options for the client.
+    - `host` (String): The hostname of the Virtualizor server.
+    - `port` (String): The port to use for the connection.
+    - `key` (String): The API key for authentication.
+    - `pass` (String): The API password for authentication.
+    - `isRawResponse` (Boolean): Flag to indicate if raw API responses should be returned.
 
-##### Description
-Builds a query string from an object of parameters.
+#### Methods
 
-##### Parameters
-- `params` (Object): Parameters to be converted into a query string.
+##### `CreateVPS(params)`
 
-##### Returns
-- `String`: The generated query string.
+- **Description**: Creates a new virtual server.
+- **Parameters**:
+  - `params` (Object): Parameters for creating a new virtual server.
+    - `virtualizationType` (String): Type of virtualization (e.g., 'kvm').
+    - `nodeSelection` (String): Node selection for the virtual server.
+    - `userEmail` (String): Email of the user.
+    - `userPassword` (String): Password for the user.
+    - ... (Other parameters as needed for server configuration)
+- **Returns**: A Promise that resolves with the API response.
 
-#### 1.3. `makeHttpRequest(path: String, method: String, postData: String): Promise`
+##### `GetVPS(id)`
 
-##### Description
-Makes an HTTP request to the Virtualizor API.
+- **Description**: Retrieves information about a virtual server.
+- **Parameters**:
+  - `id` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with information about the virtual server.
 
-##### Parameters
-- `path` (String): The API endpoint path.
-- `method` (String): The HTTP method (default is "GET").
-- `postData` (String): Data to be sent in the request body (used for POST requests).
+##### `ListVPS()`
 
-##### Returns
-- `Promise`: Resolves with the parsed JSON response.
+- **Description**: Lists all virtual servers.
+- **Returns**: A Promise that resolves with an array of virtual server details.
 
-### 2. `CreateVPS(params: Object): Promise`
+##### `StartVPS(vpsId)`
 
-#### Description
-Creates a new virtual server (VPS).
+- **Description**: Starts a virtual server.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with the API response.
 
-#### Parameters
-- `params` (Object): Parameters for creating a new VPS.
-  - `virtualizationType` (String): Type of virtualization.
-  - `nodeSelection` (String): Node selection for the VPS.
-  - `userEmail` (String): Email of the user.
-  - `userPassword` (String): Password for the user.
-  - `serverHostname` (String): Hostname for the server.
-  - `rootPassword` (String): Root password for the VPS.
-  - `osId` (String): ID of the operating system.
-  - `ipAddress` (String): IP address for the VPS.
-  - `storageSpace` (String): Storage space for the VPS.
-  - `serverRam` (String): RAM for the VPS.
-  - `bandwidthLimit` (String): Bandwidth limit for the VPS.
-  - `cpuCores` (String): Number of CPU cores.
+##### `StopVPS(vpsId)`
 
-#### Returns
-- `Promise`: Resolves with an object containing a success message and response data.
+- **Description**: Stops a virtual server.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with the API response.
 
-### 3. `GetVPS(id: String): Promise`
+##### `RestartVPS(vpsId)`
 
-#### Description
-Gets information about a specific virtual server (VPS).
+- **Description**: Restarts a virtual server.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with the API response.
 
-#### Parameters
-- `id` (String): ID of the virtual server.
+##### `GetVPSRam(vpsId)`
 
-#### Returns
-- `Promise`: Resolves with an object containing information about the VPS.
+- **Description**: Retrieves RAM information about a virtual server.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with RAM information.
 
-### 4. `ListVPS(): Promise`
+##### `GetVPSCPU(vpsId)`
 
-#### Description
-Lists all virtual servers (VPS).
+- **Description**: Retrieves CPU information about a virtual server.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with CPU information.
 
-#### Returns
-- `Promise`: Resolves with an array of VPS information.
+##### `GetVPSDisk(vpsId)`
 
-### 5. `StartVPS(vpsId: String): Promise`
+- **Description**: Retrieves disk information about a virtual server.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+- **Returns**: A Promise that resolves with disk information.
 
-#### Description
-Starts a specific virtual server (VPS).
+##### `GetVPSBandwidth(vpsId, month)`
 
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
+- **Description**: Retrieves bandwidth information about a virtual server for a specific month.
+- **Parameters**:
+  - `vpsId` (String): ID of the virtual server.
+  - `month` (String): Month for which bandwidth information is requested.
+- **Returns**: A Promise that resolves with bandwidth information.
 
-#### Returns
-- `Promise`: Resolves with a success message and response data.
+##### `GetPlans()`
 
-### 6. `StopVPS(vpsId: String): Promise`
+- **Description**: Retrieves information about available plans.
+- **Returns**: A Promise that resolves with information about available plans.
 
-#### Description
-Stops a specific virtual server (VPS).
+#### Events
 
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
+##### `vpsCreated`
 
-#### Returns
-- `Promise`: Resolves with a success message and response data.
+- **Description**: Event triggered when a virtual server is created.
 
-### 7. `RestartVPS(vpsId: String): Promise`
+##### `vpsStarted`
 
-#### Description
-Restarts a specific virtual server (VPS).
+- **Description**: Event triggered when a virtual server is started.
 
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
+##### `vpsStopped`
 
-#### Returns
-- `Promise`: Resolves with a success message and response data.
+- **Description**: Event triggered when a virtual server is stopped.
 
-### 8. `GetVPSRam(vpsId: String): Promise`
+##### `vpsRestarted`
 
-#### Description
-Gets RAM information about a specific virtual server (VPS).
+- **Description**: Event triggered when a virtual server is restarted.
 
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
+#### Private Methods
 
-#### Returns
-- `Promise`: Resolves with RAM information and response data.
+##### `buildQueryString(params)`
 
-### 9. `GetVPSCPU(vpsId: String): Promise`
+- **Description**: Builds a query string from the provided parameters.
+- **Parameters**:
+  - `params` (Object): Parameters to be included in the query string.
+- **Returns**: A formatted query string.
 
-#### Description
-Gets CPU information about a specific virtual server (VPS).
+##### `makeHttpRequest(path, method, postData)`
 
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
-
-#### Returns
-- `Promise`: Resolves with CPU information and response data.
-
-### 10. `GetVPSDisk(vpsId: String): Promise`
-
-#### Description
-Gets disk information about a specific virtual server (VPS).
-
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
-
-#### Returns
-- `Promise`: Resolves with disk information and response data.
-
-### 11. `GetVPSBandwidth(vpsId: String, month: String): Promise`
-
-#### Description
-Gets bandwidth information about a specific virtual server (VPS) for a given month.
-
-#### Parameters
-- `vpsId` (String): ID of the virtual server.
-- `month` (String): Month for which bandwidth information is requested.
-
-#### Returns
-- `Promise`: Resolves with bandwidth information and response data.
+- **Description**: Makes an HTTP request to the Virtualizor API.
+- **Parameters**:
+  - `path` (String): The API endpoint path.
+  - `method` (String): HTTP method (default is GET).
+  - `postData` (String): Data to be included in the request body (for POST requests).
+- **Returns**: A Promise that resolves with the API response.

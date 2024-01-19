@@ -10,7 +10,7 @@ Welcome to the official documentation for VirtualizorJS, a streamlined Node.js S
    - [CreateVPS](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#createvps)
    - [GetVPS](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#getvps)
    - [ListVPS](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#listvps)
-   - [StartVPS][(VirtualizorClient-Class.md#](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#)startvps)
+   - [StartVPS](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#startvps)
    - [StopVPS](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#stopvps)
    - [RestartVPS](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#restartvps)
    - [GetVPSRam](https://github.com/kkMihai/virtualizorjs/wiki/VirtualizorClient-Class#getvpsram)

@@ -45,9 +45,27 @@ This class is used to make HTTP requests to the Virtualizor API. It provides met
 
 ##### `ListVPS()`
 
-- **Description**: Lists all virtual servers.
+- **Description**: This method is used to list all virtual servers based on various search criteria.
 - **Returns**: A Promise that resolves with an array of virtual server details.
 
+#### Parameters
+
+- `{Number} [vpsid]`: Search using the VPS ID.
+- `{String} [vpsname]`: Search using the VPS name.
+- `{String} [vpsip]`: Results will be returned on the basis of the IP address.
+- `{String} [vpshostname]`: VPS is searched on the basis of the hostname passed.
+- `{String} [vpsstatus]`: VPS is searched on the basis of the status of the VPS (type 's' for suspended, type 'u' for unsuspended).
+- `{String} [vstype]`: VPS is searched on the basis of the type of virtualization.
+- `{String} [speedcap]`: VPS is searched on the basis of the speed cap (type 1 for enabled, 2 for disabled).
+- `{String} [user]`: Search for the VPS according to the user.
+- `{String} [vsgid]`: Search for the VPS according to the server group.
+- `{String} [vserid]`: VPS is searched on the basis of the server.
+- `{String} [plid]`: VPS is searched on the basis of the plan that it has been assigned.
+- `{String} [bpid]`: VPS is searched on the basis of the backup plan that it has been assigned.
+- `{Number} [reslen]`: Number of records to be returned, default is 50.
+- `{Number} [page]`: Page number, each page shows 50 records.
+
+This example demonstrates how to use the `ListVPS` method with optional parameters to filter virtual servers based on specific criteria.
 ##### `StartVPS(vpsId)`
 
 - **Description**: Starts a virtual server.

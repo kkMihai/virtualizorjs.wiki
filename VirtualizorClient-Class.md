@@ -22,7 +22,7 @@ This class is used to make HTTP requests to the Virtualizor API. It provides met
 - **Description**: Creates a new virtual server.
 - **Parameters**:
   - `params` (Object): Parameters for creating a new virtual server.
-     - `virtualizationType` (String): Type of virtualization for the new virtual server (e.g., 'kvm').
+    - `virtualizationType` (String): Type of virtualization for the new virtual server (e.g., 'kvm').
     - `nodeSelection` (String): Node selection for placing the new virtual server.
     - `userEmail` (String): Email of the user associated with the new virtual server.
     - `userPassword` (String): Password for the user associated with the new virtual server.
@@ -48,30 +48,15 @@ This class is used to make HTTP requests to the Virtualizor API. It provides met
 - **Description**: This method is used to list all virtual servers based on various search criteria.
 - **Returns**: A Promise that resolves with an array of virtual server details.
 
-#### Parameters
-
-- `{Number} [vpsid]`: Search using the VPS ID.
-- `{String} [vpsname]`: Search using the VPS name.
-- `{String} [vpsip]`: Results will be returned on the basis of the IP address.
-- `{String} [vpshostname]`: VPS is searched on the basis of the hostname passed.
-- `{String} [vpsstatus]`: VPS is searched on the basis of the status of the VPS (type 's' for suspended, type 'u' for unsuspended).
-- `{String} [vstype]`: VPS is searched on the basis of the type of virtualization.
-- `{String} [speedcap]`: VPS is searched on the basis of the speed cap (type 1 for enabled, 2 for disabled).
-- `{String} [user]`: Search for the VPS according to the user.
-- `{String} [vsgid]`: Search for the VPS according to the server group.
-- `{String} [vserid]`: VPS is searched on the basis of the server.
-- `{String} [plid]`: VPS is searched on the basis of the plan that it has been assigned.
-- `{String} [bpid]`: VPS is searched on the basis of the backup plan that it has been assigned.
-- `{Number} [reslen]`: Number of records to be returned, default is 50.
-- `{Number} [page]`: Page number, each page shows 50 records.
-
-This example demonstrates how to use the `ListVPS` method with optional parameters to filter virtual servers based on specific criteria.
 ##### `StartVPS(vpsId)`
 
 - **Description**: Starts a virtual server.
 - **Parameters**:
   - `vpsId` (String): ID of the virtual server.
 - **Returns**: A Promise that resolves with the API response.
+  - ```js
+      { message: String, error: Boolean | String }
+    ```
 
 ##### `StopVPS(vpsId)`
 
@@ -79,6 +64,9 @@ This example demonstrates how to use the `ListVPS` method with optional paramete
 - **Parameters**:
   - `vpsId` (String): ID of the virtual server.
 - **Returns**: A Promise that resolves with the API response.
+  - ```js
+      { message: String, error: Boolean | String }
+    ```
 
 ##### `RestartVPS(vpsId)`
 
@@ -86,6 +74,9 @@ This example demonstrates how to use the `ListVPS` method with optional paramete
 - **Parameters**:
   - `vpsId` (String): ID of the virtual server.
 - **Returns**: A Promise that resolves with the API response.
+  - ```js
+      { message: String, error: Boolean | String }
+    ```
 
 ##### `GetVPSRam(vpsId)`
 
@@ -93,6 +84,22 @@ This example demonstrates how to use the `ListVPS` method with optional paramete
 - **Parameters**:
   - `vpsId` (String): ID of the virtual server.
 - **Returns**: A Promise that resolves with RAM information.
+  ```js
+  {
+    ram: {
+      used: Number,
+      limit: Number,
+      swap: Number,
+      swap_used: Number,
+      free: Number,
+      swap_free: Number,
+      percent: Number,
+      percent_free: Number
+    },
+    time_taken: String
+  }
+  ```
+- Keep in mind that `Number` is in `MB` all the time and virtualizor api doesn't convert into `GB`
 
 ##### `GetVPSCPU(vpsId)`
 
@@ -100,6 +107,20 @@ This example demonstrates how to use the `ListVPS` method with optional paramete
 - **Parameters**:
   - `vpsId` (String): ID of the virtual server.
 - **Returns**: A Promise that resolves with CPU information.
+  ```js
+   {
+     cpu: {
+       manu: String,
+       cpumodel: String,
+       limit: Number,
+       used: Number,
+       free: Number,
+       percent: Number,
+       percent_free: Number,
+     },
+      time_taken: String
+   }
+  ```
 
 ##### `GetVPSDisk(vpsId)`
 
@@ -107,6 +128,36 @@ This example demonstrates how to use the `ListVPS` method with optional paramete
 - **Parameters**:
   - `vpsId` (String): ID of the virtual server.
 - **Returns**: A Promise that resolves with disk information.
+  ```js
+   {
+    info: {
+        disk: {
+           String: {
+            limit: Number,
+            used: Number,
+            available: Number,
+            free: Number,
+            limit_gb: Number,
+            used_gb: Number,
+            actual_gb: Number,
+            free_gb: Number,
+            percent: Number,
+            percent_free: Number
+         }
+        },
+        inodes: {
+           String: {
+             limit: Number,
+             used: Number,
+             free: Number,
+             percent: Number,
+             percent_free: Number
+        } }
+      },
+    time_taken: String
+   }
+  ```
+- Keep in mind that `Number` is in `MB` all the time and virtualizor api doesn't convert into `GB`
 
 ##### `GetVPSBandwidth(vpsId, month)`
 
@@ -115,11 +166,135 @@ This example demonstrates how to use the `ListVPS` method with optional paramete
   - `vpsId` (String): ID of the virtual server.
   - `month` (String): Month for which bandwidth information is requested.
 - **Returns**: A Promise that resolves with bandwidth information.
+  ```js
+    {
+     "bandwidth": {
+       "limit": Number,
+       "used": Number,
+       "usage": {
+         "1": Number,
+         "2": Number,
+         "3": Number,
+         // ... (types for other keys)
+         "31": Number
+       },
+       "in": {
+         "usage": Object,
+         "used": Number,
+         "limit": Number,
+         "free": Number,
+         "limit_gb": Number,
+         "used_gb": Number,
+         "free_gb": Number,
+         "percent": Number,
+         "percent_free": Number
+       },
+       "out": {
+         "usage": Object,
+         "used": Number,
+         "limit": Number,
+         "free": Number,
+         "limit_gb": Number,
+         "used_gb": Number,
+         "free_gb": Number,
+         "percent": Number,
+         "percent_free": Number
+       },
+       "mdays": Array,
+       "limit_gb": Number,
+       "free": Number,
+       "free_gb": Number,
+       "used_gb": Number,
+       "percent": Number,
+       "percent_free": Number
+     },
+     "time_taken": String
+    }
+  ```
+- Keep in mind that `Number` is in `MB` all the time and virtualizor api doesn't convert into `GB`
 
 ##### `GetPlans()`
 
 - **Description**: Retrieves information about available plans.
 - **Returns**: A Promise that resolves with information about available plans.
+  ```js
+   {
+    "plans": {
+     "1": {
+       "plid": String,
+       "plan_name": String,
+       "virt": String,
+       "ips": String,
+       "ips6": String,
+       "ips6_subnet": String,
+       "ips_int": String,
+       "space": String,
+       "inodes": String,
+       "ram": String,
+       "burst": String,
+       "swap": String,
+       "cpu": String,
+       "cores": String,
+       "cpu_percent": String,
+       "bandwidth": String,
+       "network_speed": String,
+       "upload_speed": String,
+       "nic_type": String,
+       "io": String,
+       "virtio": String,
+       "ubc": String,
+       "ploop": String,
+       "band_suspend": String,
+       "dns_nameserver": String,
+       "ppp": String,
+       "tuntap": String,
+       "control_panel": String,
+       "mgs": String,
+       "cpu_mode": String,
+       "sec_iso": String,
+       "hvm": String,
+       "kvm_cache": String,
+       "io_mode": String,
+       "osreinstall_limit": String,
+       "total_iops_sec": String,
+       "read_bytes_sec": String,
+       "write_bytes_sec": String,
+       "vnc_keymap": String,
+       "osid": String,
+       "kvm_vga": String,
+       "acceleration": String,
+       "vif_type": String,
+       "pv_on_hvm": String,
+       "iso": String,
+       "vnc": String,
+       "admin_managed": String,
+       "shadow": String,
+       "acpi": String,
+       "apic": String,
+       "pae": String,
+       "recipe": String,
+       "topology_sockets": String,
+       "topology_cores": String,
+       "topology_threads": String,
+       "disable_nw_config": String,
+       "rdp": String,
+       "openvz_features": String,
+       "speed_cap": String,
+       "numa": String,
+       "bpid": String,
+       "install_xentools": String,
+       "ippoolid": String,
+       "is_enabled": String,
+       "bus_driver": String,
+       "bus_driver_num": String,
+       "webuzo_data": String,
+       "load_balancer": String,
+       "data": String
+     }
+   },
+   "time_taken": String
+  }
+  ```
 
 #### Events
 

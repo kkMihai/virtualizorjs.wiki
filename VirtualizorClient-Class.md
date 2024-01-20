@@ -220,7 +220,7 @@ This class is used to make HTTP requests to the Virtualizor API. It provides met
   ```js
    {
     "plans": {
-     "1": {
+     String: {
        "plid": String,
        "plan_name": String,
        "virt": String,

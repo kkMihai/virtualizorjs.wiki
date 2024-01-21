@@ -6,14 +6,16 @@ The `VirtualizorClient` class extends the `EventEmitter` class in Node.js, allow
 
 ### Methods
 
-#### `on`
-
-The `on` method is used to attach event listeners to specific events. However, to avoid confusion with the `EventEmitter`'s `on` method, we alias it as `eventOn`.
+#### `on(event, callback)`
+- **Description**: Attaches an event listener to the `VirtualizorClient` instance.
+- **Parameters**:
+  - `event` - The event to listen to.
+  - `callback` - The callback function to execute when the event is triggered.
 
 ##### Syntax
 
 ```javascript
-const { on: eventOn } = new VirtualizorClient(options);
+const Client = new VirtualizorClient(options)
 ```
 
 ### Events
@@ -24,7 +26,7 @@ const { on: eventOn } = new VirtualizorClient(options);
 - **Example**:
 
 ```javascript
-eventOn('vpsCreated', (response) => {
+Client.on('vpsCreated', (response) => {
   console.log(`Virtual Server Created! Details:`, response);
 });
 ```
@@ -35,7 +37,7 @@ eventOn('vpsCreated', (response) => {
 - **Example**:
 
 ```javascript
-eventOn('vpsStarted', (response) => {
+Client.on('vpsStarted', (response) => {
   console.log(`Virtual Server Started! Details:`, response);
 });
 ```
@@ -46,7 +48,7 @@ eventOn('vpsStarted', (response) => {
 - **Example**:
 
 ```javascript
-eventOn('vpsStopped', (response) => {
+Client.on('vpsStopped', (response) => {
   console.log(`Virtual Server Stopped! Details:`, response);
 });
 ```
@@ -57,13 +59,14 @@ eventOn('vpsStopped', (response) => {
 - **Example**:
 
 ```javascript
-eventOn('vpsRestarted', (response) => {
+Client.on('vpsRestarted', (response) => {
   console.log(`Virtual Server Restarted! Details:`, response);
 });
 ```
 
 ### Usage
 
-1. Import the `VirtualizorClient` class and alias the `on` method as `eventOn`.
-2. Attach event listeners using `eventOn` for the desired events.
-3. Handle the events and log relevant details.
+1. Import the `VirtualizorClient` class.
+2. Create an instance named `Client` with the necessary configuration (host, port, API key, API pass).
+3. If you need to perform specific actions, destructure the required methods from the `Client` instance.
+4. Attach event listeners to the `Client` instance using the `on` method (`Client.on('event', callback)`).
